@@ -1,0 +1,115 @@
+syntax = "proto3";
+package Group;
+option go_package = "NeauIM/pb/group";
+
+import "pb/common/common.proto";
+
+/********** message **********/
+message GroupInfo {
+    uint64 group_id     = 1;    // 群ID 
+    string group_name   = 2;    // 群名称
+    uint64 owner_id     = 3;    // 群主ID
+    string avatar       = 4;    // 群头像url
+    string notice       = 5;    // 群公告    
+}
+
+message CreateGroupReq {
+    string group_name = 1; // 群名称
+    uint64 owner_id   = 2; // 群主ID
+    string avatar     = 3; // 群头像url
+}
+
+message CreateGroupResp {
+    common.StatusCode status = 1; // 状态码
+    string message           = 2; // 状态信息
+}
+
+message GetGroupInfoReq {
+    uint64 group_id = 1; // 群ID
+}
+
+message GetGroupInfoResp {
+    common.StatusCode status = 1; // 状态码
+    string message           = 2; // 状态信息
+    GroupInfo group_info     = 3; // 群信息
+    repeated uint64 admin_ids = 4; // 管理员id列表
+    repeated uint64 member_ids = 5; // 成员id列表
+}
+
+message JoinGroupApplicationReq {
+    uint64 group_id = 1; // 群id
+    uint64 user_id = 2; // 用户id
+}
+
+message JoinGroupApplicationResp {
+    common.StatusCode status = 1; // 状态码
+    string message           = 2; // 状态信息
+}
+
+message HandleJoinGroupApplicationReq {
+    uint64 group_id = 1; // 群id
+    uint64 from_id  = 2; // 发送方id
+    uint64 to_id    = 3; // 接收方id
+    uint64 result  = 4; // 处理结果 1:同意 0:拒绝
+}
+
+message HandleJoinGroupApplicationResp {
+    common.StatusCode status = 1; // 状态码
+    string message           = 2; // 状态信息
+}
+
+message InviteUserToGroupReq {
+    uint64 group_id = 1; // 群id
+    uint64 from_id  = 2; // 发送方id
+    uint64 to_id    = 3; // 接收方id
+}
+
+message InviteUserToGroupResp {
+    common.StatusCode status = 1; // 状态码
+    string message           = 2; // 状态信息
+}
+
+message HandleInviteUserToGroupReq {
+    uint64 group_id = 1; // 群id
+    uint64 to_id    = 2; // 接收方id
+    uint64  result  = 3; // 处理结果 1:同意 0:拒绝
+}
+
+message HandleInviteUserToGroupResp {
+    common.StatusCode status = 1; // 状态码
+    string message           = 2; // 状态信息
+}
+
+message RemoveUserFromGroupReq {
+    uint64 group_id = 1; // 群id
+    uint64 from_id  = 2; // 发起人id
+    uint64 to_id    = 3; // 被移除人id
+}
+
+message RemoveUserFromGroupResp {
+    common.StatusCode status = 1; // 状态码
+    string message           = 2; // 状态信息
+}
+/********** service **********/
+service GroupService {
+    // 创建群
+    rpc CreateGroup (CreateGroupReq) returns (CreateGroupResp);
+    
+    // 获取群信息
+    rpc GetGroupInfo (GetGroupInfoReq) returns (GetGroupInfoResp);
+    
+    // 加入群申请
+    rpc JoinGroupApplication (JoinGroupApplicationReq) returns (JoinGroupApplicationResp);
+    
+    // 处理加入群申请
+    rpc HandleJoinGroupApplication (HandleJoinGroupApplicationReq) returns (HandleJoinGroupApplicationResp);
+    
+    // 邀请用户加入群
+    rpc InviteUserToGroup (InviteUserToGroupReq) returns (InviteUserToGroupResp);
+    
+    // 处理邀请用户加入群
+    rpc HandleInviteUserToGroup (HandleInviteUserToGroupReq) returns (HandleInviteUserToGroupResp);
+    
+    // 移除群成员
+    rpc RemoveUserFromGroup (RemoveUserFromGroupReq) returns (RemoveUserFromGroupResp);
+}

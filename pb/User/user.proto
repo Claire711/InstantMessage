@@ -1,0 +1,174 @@
+syntax = "proto3";
+package User;
+option go_package = "NeauIM/pb/user";
+
+import "pb/common/common.proto";
+
+/********** message **********/
+message UserInfo {
+  uint64 user_id    = 1;    // ID
+  string user_name  = 2;    // 用户名
+  string password   = 3;    // 密码
+  string email      = 4;    // 邮箱
+  int32  sex        = 5;    // 性别 0:未知 1:男 2:女
+  string avatar     = 6;    //头像url
+}
+
+message GetVerifyCodeReq {
+  string email = 1; // 邮箱
+}
+
+message GetVerifyCodeResp {
+  common.StatusCode status = 1; // 状态码
+  string message           = 2; // 状态信息
+}
+
+message VerifyCodeReq {
+  string email = 1; // 邮箱
+  string code  = 2; // 验证码
+}
+
+message VerifyCodeResp {
+  common.StatusCode status = 1; // 状态码
+  string message           = 2; // 状态信息
+}
+
+message GetLockTImeResp{
+  common.StatusCode status = 1; // 状态码
+  string message           = 2; // 状态信息
+  int64 lock_time          = 3; // 锁定时间戳
+}
+
+message RegisterReq {
+  UserInfo user_info = 1; // 用户信息
+  string code      = 2;   // 验证码
+}
+
+message RegisterResp {
+  common.StatusCode status = 1; // 状态码
+  string message           = 2; // 状态信息
+  string token             = 3; // 用户令牌
+  string refresh_token     = 4; // 刷新令牌
+}
+
+message LoginReq {
+  string email = 1; // 用户名
+  string password  = 2; // 密码
+}
+
+message LoginResp {
+  common.StatusCode status = 1; // 状态码
+  string message           = 2; // 状态信息
+  string token             = 3; // 用户令牌
+  string refresh_token     = 4; // 刷新令牌
+}
+
+message GetUserInfoReq {
+  string email = 1;     // 用户邮箱
+  string user_name = 2; // 用户名
+}
+
+message GetUserInfoResp {
+  common.StatusCode status = 1; // 状态码
+  string message = 2; // 状态信息
+  UserInfo user_info = 3; // 用户信息
+}
+
+message UploadAvatarReq {
+  string token             = 1; // 用户令牌
+  bytes  avatar            = 2; // 头像二进制数据
+  string file_ext          = 3; // 文件扩展名（如 ".jpg"）
+  string content_type      = 4; // MIME类型（如 "image/jpeg"）
+}
+
+message UploadAvatarResp {
+  common.StatusCode status = 1; // 状态码
+  string message           = 2; // 状态信息
+}
+
+message GetUserAvatarReq {
+  uint64 user_id          = 1; // 请求的用户ID
+}
+
+message GetUserAvatarResp {
+  common.StatusCode status = 1; // 状态码
+  string message           = 2; // 状态信息
+  string  avatarurl        = 3; // 头像存储url
+}
+
+message GetFriendListResp {
+  common.StatusCode status = 1; // 状态码
+  string message           = 2; // 状态信息
+  repeated UserInfo user_list = 3; // 好友列表
+}
+
+message CheckIsFriendReq {
+  uint64 user_id = 1; // 用户ID
+  string friend_email = 2; // 好友邮箱
+}
+
+message CheckIsFriendResp {
+  common.StatusCode status = 1; // 状态码
+  string message           = 2; // 状态信息
+  bool is_friend           = 3; // 是否是好友
+}
+
+message AddFriendApplicationReq {
+  string email = 1;        // 用户邮箱
+  string friend_email = 2; // 好友邮箱
+}
+
+message AddFriendApplicationResp {
+  common.StatusCode status = 1; // 状态码
+  string message           = 2; // 状态信息
+}
+
+message HandleFriendApplicationReq {
+  string from_email = 1;    // 申请发送方的email
+  string to_email = 3;      // 当前用户email
+  int32 result = 2;      // 处理结果 1:同意 0:拒绝
+}
+
+message HandleFriendApplicationResp {
+  common.StatusCode status = 1; // 状态码
+  string message           = 2; // 状态信息
+}
+/********** service **********/
+
+service UserService {
+  // 获取验证码
+  rpc GetVerifyCode(GetVerifyCodeReq) returns (GetVerifyCodeResp);
+
+  // 验证验证码
+  rpc VerifyCode(VerifyCodeReq) returns (VerifyCodeResp);
+
+  // 获取邮箱上锁时间
+  rpc GetEmailLockTime(GetVerifyCodeReq) returns (GetLockTImeResp);
+
+  // 注册用户
+  rpc Register(RegisterReq) returns (RegisterResp);
+
+  // 用户登录
+  rpc Login(LoginReq) returns (LoginResp);
+
+  // 获取用户信息
+  rpc GetUserInfo(GetUserInfoReq) returns (GetUserInfoResp);
+
+  // 获取好友列表
+  rpc GetFriendList(GetUserInfoReq) returns (GetFriendListResp);
+
+  // 添加好友申请
+  rpc AddFriendApplication(AddFriendApplicationReq) returns (AddFriendApplicationResp);
+
+  // 检查是否是好友
+  rpc CheckIsFriend(CheckIsFriendReq) returns (CheckIsFriendResp);
+
+  // 处理好友申请
+  rpc HandleFriendApplication(HandleFriendApplicationReq) returns (HandleFriendApplicationResp);
+
+  //用户头像上传
+  rpc UploadAvatar(UploadAvatarReq) returns (UploadAvatarResp);
+
+  //获取用户头像
+  rpc GetUserAvatar(GetUserAvatarReq) returns (GetUserAvatarResp);
+}

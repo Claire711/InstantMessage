@@ -1,0 +1,20 @@
+syntax = "proto3";
+package common;
+option go_package = "NeauIM/pb/common";
+
+enum StatusCode {
+  STATUS_UNSPECIFIED       = 0; // 未知状态
+  STATUS_OK                = 1; // 成功
+  STATUS_ERROR             = 2; // 一般错误
+
+  STATUS_VERIFY_CODE_ERROR = 3; // 验证码相关错误
+  STATUS_USER_ERROR        = 4; // 用户相关错误
+
+  STATUS_REGISTER_ERROR    = 5; // 注册相关错误
+  STATUS_LOGIN_ERROR       = 6; // 登录相关错误
+  STATUS_FRIEND_ERROR      = 7; // 好友相关错误
+
+  STATIUS_CHAT_ERROR       = 8; //聊天相关错误
+
+  STATUS_GROUP_ERROR       = 9; // 群相关错误
+}

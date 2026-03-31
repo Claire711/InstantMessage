@@ -1,0 +1,21 @@
+service:
+  name: "chat"
+
+grpc:
+  addr: "0.0.0.0:9102"
+
+registry:
+  addr: "0.0.0.0:9100"
+
+mongodb:
+  addr: "127.0.0.1:27017"
+  username: "neauim"
+  password: "Ly927927."
+  database: "neauim"
+  authSource: "neauim"
+  max_idle_conns: 10
+  max_open_conns: 100
+  conn_max_idle_time: 300
+
+log:
+  env: "prod"

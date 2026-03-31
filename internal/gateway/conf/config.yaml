@@ -1,0 +1,20 @@
+registry:
+  addr: "0.0.0.0:9100"
+
+gin:
+  addr: "0.0.0.0:8108"
+
+log:
+  env: "prod"  #生产环境下改为 prod
+
+jwt:
+  secretKey: "rM8jI7hB6mH7tZ1nN5"
+  tokenExpire: "1h"
+  refreshExpire: "168h"
+  tokenHeaderKey: "Authorization"
+  refreshTokenKey: "Refresh-Token"
+  newAccessTokenKey: "New-Access-Token"
+  skipPaths:  #跳过jwt验证
+    - "/users/getVerifyCode"
+    - "/users/register"
+    - "/users/login"

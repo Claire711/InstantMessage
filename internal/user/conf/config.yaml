@@ -1,0 +1,44 @@
+service:
+  name: "user"
+
+grpc:
+  addr: "0.0.0.0:9101"
+
+registry:
+  addr: "0.0.0.0:9100"
+
+mysql:
+  host: "127.0.0.1"
+  port: 3306
+  username: "neauim"
+  password: "Ly927927."
+  database: "neauim"
+  charset: "utf8mb4"
+  parse_time: true
+  loc: "Local"
+  max_idle_conns: 10
+  max_open_conns: 100
+  conn_max_lifetime: 3600
+
+redis:
+  addr: "127.0.0.1:6379"
+  password: "Ly927927."
+  db: 0
+  pool_size: 10
+
+email:
+  host: smtp.126.com
+  port: 465
+  username: "NeauIM@126.com"
+  password: KFWxwQbPbnZpP3sW
+
+jwt:
+  secretKey: "rM8jI7hB6mH7tZ1nN5"
+  tokenExpire: "1h"
+  refreshExpire: "168h"
+  tokenHeaderKey: "Authorization"
+  refreshTokenKey: "Refresh-Token"
+  newAccessTokenKey: "New-Access-Token"
+
+log:
+  env: "prod"

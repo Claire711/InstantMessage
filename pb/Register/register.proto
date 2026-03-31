@@ -1,0 +1,60 @@
+syntax = "proto3";
+package Register;
+option go_package = "NeauIM/pb/Register";
+
+/********** message **********/
+
+message ServiceRegisterReq {
+  string service_name = 1;  // 服务名 "user" / "chat" / "group"
+  string address = 2;       // 服务地址 "0.0.0.0:9101"
+}
+
+message ServiceRegisterResp {
+  bool success = 1;
+  string message = 2;
+}
+
+message ServiceDeregisterReq {
+  string service_name = 1;
+  string address = 2;
+}
+
+message ServiceDeregisterResp {
+  bool success = 1;
+  string message = 2;
+}
+
+message ServiceDiscoverReq {
+  string service_name = 1;
+}
+
+message ServiceDiscoverResp {
+  bool success = 1;
+  string message = 2;
+  string address = 3;
+}
+
+message HeartbeatReq {
+  string service_name = 1;
+  string address = 2;
+}
+
+message HeartbeatResp {
+  bool success = 1;
+}
+
+/********** service **********/
+
+service RegisterService {
+  // 服务注册
+  rpc Register(ServiceRegisterReq) returns (ServiceRegisterResp);
+
+  // 服务注销
+  rpc Deregister(ServiceDeregisterReq) returns (ServiceDeregisterResp);
+
+  // 服务发现
+  rpc Discover(ServiceDiscoverReq) returns (ServiceDiscoverResp);
+
+  // 心跳续期
+  rpc Heartbeat(HeartbeatReq) returns (HeartbeatResp);
+}
